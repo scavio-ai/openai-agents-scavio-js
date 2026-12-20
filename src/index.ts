@@ -2889,4 +2889,7 @@ export function buildScavioTools(options: BuildScavioToolsOptions = {}) {
   return tools;
 }
 
+export { buildScavioAgentTools, buildScavioPlatformTools, scavioToolName } from "./catalog.js";
+export type { CatalogToolsOptions } from "./catalog.js";
+
 export default buildScavioTools;

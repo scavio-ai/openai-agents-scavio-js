@@ -1,10 +1,10 @@
 # openai-agents-scavio
 
-[Scavio](https://scavio.dev) real-time search tools for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-js/) (TypeScript) — **194 tools across 31 platforms, a URL reader and website map / crawl / batch**, with one API key.
+[Scavio](https://scavio.dev) real-time search tools for the [OpenAI Agents SDK](https://openai.github.io/openai-agents-js/) (TypeScript) — **every Scavio endpoint (2,400+ on 337 platforms) through three agent tools or per-platform tools, plus 201 hand-written tools across 33 platforms, a URL reader and website map / crawl / batch**, with one API key.
 
 Google, YouTube, Amazon, Walmart, eBay, Target, Home Depot, Reddit, X, TikTok, TikTok Shop, Instagram, Threads, LinkedIn, Kuaishou, Zillow, Redfin, Booking.com, Airbnb, Tripadvisor, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Google Ads Transparency and the Meta Ad Library — plus `scavio_extract`, which reads any URL as HTML, Markdown or plain text, and five opt-in tools that map a site's URLs, crawl a whole site, or extract a list of URLs in one job.
 
-Nothing is held back for the MCP server any more: every live Scavio endpoint is a tool in this package.
+Nothing is held back for the MCP server: every live Scavio endpoint is reachable from this package, through `buildScavioAgentTools()` or `buildScavioPlatformTools()`.
 
 ## Install
 
@@ -75,6 +75,25 @@ Pass `{ all: true }` to register every tool regardless of the individual flags.
 | `enableBooking` | 3 | `enableTripadvisor` | 4 |
 | `enableIndeed` | 4 | `enableExtract` | 1 |
 | `enableCrawl` (default `false`) | 5 | | |
+
+## Every endpoint: agent tools and platform tools
+
+`buildScavioTools()` registers hand-written tools for 33 platforms. Two more functions reach every Scavio endpoint (2,400+ on 337 platforms), from the tool list bundled with the `scavio` package. Both are async because that list is decoded on first use.
+
+```ts
+import { Agent, run } from "@openai/agents";
+import { buildScavioAgentTools, buildScavioPlatformTools } from "openai-agents-scavio";
+
+// Three tools that reach all of them: search_tools, get_tool_details, call_tool.
+// The agent searches for the right endpoint, reads its inputs and calls it.
+const agent = new Agent({ name: "Research", instructions: "Use Scavio for live web data.", tools: await buildScavioAgentTools() });
+console.log((await run(agent, "What is Costco charging for regular gas near 98052?")).finalOutput);
+
+// Or every endpoint of a few platforms as its own tool: scavio_costco_gas, scavio_walmart_reviews, ...
+const retail = new Agent({ name: "Retail", tools: await buildScavioPlatformTools(["costco", "walmart"]) });
+```
+
+Searching and reading a tool's details are free; calling a tool bills that endpoint's credits, stated in its description. An input the API refuses comes back with the tool's schema and is not charged. Keep platform lists short: each tool's definition is sent to the model on every turn, which is what the three agent tools avoid.
 
 ## Tools
 
