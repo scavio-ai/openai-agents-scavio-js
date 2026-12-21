@@ -216,8 +216,8 @@ Each tool's own description states its price. See [scavio.dev/docs](https://scav
   is not an error: the response carries a `warnings[]` array saying they were
   ignored. `domain` was *not* retired and is the price-bearing parameter.
   `scavio_walmart_offers` returns the buy-box seller only, not the full offer
-  list, and `scavio_walmart_seller_products` returns roughly the first 40
-  server-rendered items with no pagination at all.
+  list, and `scavio_walmart_seller_products` returns 40 items a page (send `page`
+  for the rest).
 - **Amazon** — `country` (a two-letter marketplace code; the UK is `gb`, not `uk`)
   replaced `domain` in 2026-07, and `sort_by`, `pages`, `category_id`,
   `merchant_id`, `language`, `currency`, `device`, `zip_code` and

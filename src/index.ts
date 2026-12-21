@@ -567,7 +567,7 @@ export function buildScavioTools(options: BuildScavioToolsOptions = {}) {
   // cannot be fetched at all). device, delivery_zip and store_id were retired -
   // sending them is not an error, the response just carries a warnings[] array
   // saying they were ignored. offers returns the BUY-BOX seller only, and
-  // sellerProducts is the ~40 server-rendered items with no page param at all.
+  // sellerProducts pages 40 items at a time (page).
   if (all || enableWalmart) {
     tools.push(
       tool(
@@ -643,9 +643,10 @@ export function buildScavioTools(options: BuildScavioToolsOptions = {}) {
       tool(
         "WALMART_SELLER_PRODUCTS",
         "Scavio Walmart Seller Products",
-        "A marketplace seller's catalog. Roughly the first 40 items are server-rendered and returned; total_count reports the seller's real catalog size. There is no pagination - the rest of the catalog is not reachable. Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no domain, so it is always 1.",
+        "A marketplace seller's catalog, 40 items a page. Send `page` to walk the rest; the response carries `page`, `total_pages`, `has_next_page` and `total_count`. Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no domain, so it is always 1.",
         z.object({
           seller_id: str("Numeric Walmart catalog seller id, as returned in `seller_catalog_id` on a product, search or offers response (e.g. '101480084'). The GUID `seller_id` 404s."),
+          page: z.number().int().min(1).max(100).optional().describe("Catalog page, 1-based, 40 items a page (default 1). Keep going while `has_next_page` is true."),
         }),
         (i: SdkOpts<typeof client.walmart.sellerProducts>) => client.walmart.sellerProducts(i)
       )
