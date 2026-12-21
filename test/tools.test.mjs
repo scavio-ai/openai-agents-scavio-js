@@ -173,8 +173,8 @@ test("walmart ships all seven endpoints without the retired params", () => {
   assert.ok("page" in search);
   // product is US-only: walmart.ca product pages cannot be fetched at all.
   assert.deepEqual(Object.keys(props(tools.get("scavio_walmart_product"))), ["product_id"]);
-  // seller-products is ~40 server-rendered items, so there is no page param.
-  assert.ok(!("page" in props(tools.get("scavio_walmart_seller_products"))));
+  // seller-products pages through the seller's catalog (about 40 items a page).
+  assert.ok("page" in props(tools.get("scavio_walmart_seller_products")));
 });
 
 test("body-priced surfaces never claim a flat cost", () => {
